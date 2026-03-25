@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 
-export default function EmailSignup() {
+interface EmailSignupProps {
+  source?: string;
+}
+
+export default function EmailSignup({ source = "website" }: EmailSignupProps) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
@@ -16,7 +20,7 @@ export default function EmailSignup() {
       const res = await fetch("/api/email-signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, source }),
       });
 
       if (res.ok) {

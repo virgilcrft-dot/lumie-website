@@ -1,10 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { characters } from "@/lib/characters";
 import { products } from "@/lib/products";
 import CharacterCard from "@/components/CharacterCard";
 import ProductCard from "@/components/ProductCard";
 import EmailSignup from "@/components/EmailSignup";
+
+export const metadata: Metadata = {
+  title: "Lumie & Friends — Where Feelings Glow",
+  description:
+    "Magical printable activities to help little ones name, understand, and embrace every emotion — with Lumie, Nixie, and Bramble from the enchanted Glowwood forest.",
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const socialLinks = [
   {
@@ -357,6 +367,173 @@ export default function HomePage() {
               }}
             >
               See All Products →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Proof Strip */}
+      <section
+        className="py-12 px-6"
+        style={{
+          backgroundColor: "#080c10",
+          borderTop: "1px solid rgba(255,255,255,0.05)",
+          borderBottom: "1px solid rgba(255,255,255,0.05)",
+        }}
+      >
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 text-center">
+            <div>
+              <p
+                className="text-2xl font-bold"
+                style={{ fontFamily: "var(--font-nunito)", fontWeight: 800, color: "#f5c842" }}
+              >
+                500+
+              </p>
+              <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "rgba(240,240,240,0.4)", fontFamily: "var(--font-inter)" }}>
+                Families Joined
+              </p>
+            </div>
+            <div className="hidden sm:block w-px h-10" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
+            <div>
+              <p
+                className="text-2xl font-bold"
+                style={{ fontFamily: "var(--font-nunito)", fontWeight: 800, color: "#4ecdc4" }}
+              >
+                Ages 2–8
+              </p>
+              <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "rgba(240,240,240,0.4)", fontFamily: "var(--font-inter)" }}>
+                Perfect Range
+              </p>
+            </div>
+            <div className="hidden sm:block w-px h-10" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
+            <div>
+              <p
+                className="text-2xl font-bold"
+                style={{ fontFamily: "var(--font-nunito)", fontWeight: 800, color: "#b48ee8" }}
+              >
+                Instant
+              </p>
+              <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "rgba(240,240,240,0.4)", fontFamily: "var(--font-inter)" }}>
+                PDF Download
+              </p>
+            </div>
+            <div className="hidden sm:block w-px h-10" style={{ backgroundColor: "rgba(255,255,255,0.08)" }} />
+            <div>
+              <p
+                className="text-sm font-medium italic"
+                style={{ fontFamily: "var(--font-nunito)", fontWeight: 700, color: "rgba(240,240,240,0.6)" }}
+              >
+                Helping neurodivergent kids name their feelings since 2026 ✨
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* From the Glowwood Blog */}
+      <section className="py-24 px-6" style={{ backgroundColor: "#0d1117" }}>
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <span
+              className="text-sm uppercase tracking-widest"
+              style={{ color: "#4ecdc4", fontFamily: "var(--font-inter)" }}
+            >
+              Free Resources
+            </span>
+            <h2
+              className="text-4xl sm:text-5xl mt-3"
+              style={{ fontFamily: "var(--font-nunito)", fontWeight: 800, color: "#f0f0f0" }}
+            >
+              From the Glowwood Blog
+            </h2>
+            <p
+              className="mt-4 text-lg max-w-xl mx-auto"
+              style={{ color: "rgba(240,240,240,0.55)", fontFamily: "var(--font-inter)" }}
+            >
+              Free printables, parenting guides, and emotional wellness resources — no purchase needed.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {[
+              {
+                accent: "#f5c842",
+                emoji: "🌟",
+                type: "Free Printable",
+                title: "Lumie's Daily Feelings Check-In",
+                description: "A quick morning check-in sheet to help little ones name their feelings before the day begins.",
+                href: "/resources",
+              },
+              {
+                accent: "#4ecdc4",
+                emoji: "💬",
+                type: "Parent Guide",
+                title: "5 Ways to Talk About Big Feelings",
+                description: "Gentle conversation starters for parents of children ages 2–8, especially helpful for neurodivergent kids.",
+                href: "/resources",
+              },
+              {
+                accent: "#b48ee8",
+                emoji: "🌿",
+                type: "Activity Guide",
+                title: "Glowwood Guide to Calm-Down Corners",
+                description: "Everything you need to set up a calm-down corner at home or in the classroom with Glowwood magic.",
+                href: "/resources",
+              },
+            ].map((post) => (
+              <Link
+                key={post.title}
+                href={post.href}
+                className="rounded-2xl p-6 block transition-transform duration-300 hover:-translate-y-1"
+                style={{
+                  backgroundColor: "rgba(255,255,255,0.03)",
+                  border: `1px solid ${post.accent}25`,
+                  textDecoration: "none",
+                }}
+              >
+                <div className="text-3xl mb-4">{post.emoji}</div>
+                <span
+                  className="text-xs uppercase tracking-widest"
+                  style={{ color: post.accent, fontFamily: "var(--font-inter)" }}
+                >
+                  {post.type}
+                </span>
+                <h3
+                  className="text-lg mt-2 mb-3"
+                  style={{ fontFamily: "var(--font-nunito)", fontWeight: 800, color: "#f0f0f0" }}
+                >
+                  {post.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed mb-4"
+                  style={{ color: "rgba(240,240,240,0.55)", fontFamily: "var(--font-inter)" }}
+                >
+                  {post.description}
+                </p>
+                <span
+                  className="text-sm font-medium"
+                  style={{ color: post.accent, fontFamily: "var(--font-nunito)", fontWeight: 700 }}
+                >
+                  Read More →
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link
+              href="/resources"
+              className="px-8 py-4 rounded-2xl text-base font-medium inline-block transition-all duration-200"
+              style={{
+                backgroundColor: "rgba(78,205,196,0.12)",
+                color: "#4ecdc4",
+                border: "1px solid rgba(78,205,196,0.3)",
+                fontFamily: "var(--font-nunito)",
+                fontWeight: 700,
+              }}
+            >
+              See All Free Resources →
             </Link>
           </div>
         </div>

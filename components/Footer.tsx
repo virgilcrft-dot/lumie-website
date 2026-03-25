@@ -6,6 +6,7 @@ const navColumns = [
     links: [
       { href: "/", label: "Home" },
       { href: "/characters", label: "Characters" },
+      { href: "/resources", label: "Resources" },
       { href: "/about", label: "About" },
     ],
   },
@@ -23,6 +24,7 @@ const navColumns = [
       { href: "/contact", label: "Contact Us" },
       { href: "https://instagram.com/heylumie", label: "Instagram" },
       { href: "https://tiktok.com/@heylumie", label: "TikTok" },
+      { href: "https://youtube.com/@heylumie", label: "YouTube" },
     ],
   },
 ];
@@ -86,6 +88,23 @@ export default function Footer() {
         borderTop: "1px solid rgba(255,255,255,0.06)",
       }}
     >
+      {/* Tagline strip */}
+      <div
+        className="py-4 px-6 text-center"
+        style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+      >
+        <p
+          className="text-sm italic"
+          style={{
+            color: "rgba(245,200,66,0.6)",
+            fontFamily: "var(--font-nunito)",
+            fontWeight: 700,
+          }}
+        >
+          Every feeling has a glow. ✨
+        </p>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           {/* Brand column */}
@@ -180,7 +199,7 @@ export default function Footer() {
               fontFamily: "var(--font-inter)",
             }}
           >
-            &copy; 2025 Lumie &amp; Friends. All rights reserved.
+            &copy; 2026 Lumie &amp; Friends. All rights reserved.
           </p>
           <p
             className="text-xs"

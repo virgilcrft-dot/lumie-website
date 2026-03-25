@@ -16,8 +16,14 @@ const inter = Inter({
   weight: ["400", "500"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://heylumie.org";
+
 export const metadata: Metadata = {
-  title: "Lumie & Friends — Where feelings glow.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Lumie & Friends — Where Feelings Glow",
+    template: "%s | Lumie & Friends",
+  },
   description:
     "Printable activity bundles and resources to help children name, understand, and express their feelings — featuring Lumie, Nixie, and Bramble from the magical Glowwood.",
   keywords: [
@@ -26,14 +32,49 @@ export const metadata: Metadata = {
     "feelings worksheets",
     "social emotional learning",
     "kids mindfulness",
+    "neurodivergent kids",
+    "ADHD children activities",
+    "autism parenting",
+    "emotional literacy",
+    "calm down corner",
   ],
+  authors: [{ name: "Lumie & Friends" }],
+  creator: "Lumie & Friends",
   openGraph: {
-    title: "Lumie & Friends — Where feelings glow.",
+    title: "Lumie & Friends — Where Feelings Glow",
     description:
-      "Printable activity bundles to help kids understand their emotions, featuring magical Glowwood characters.",
-    url: "https://heylumie.org",
+      "Printable activity bundles to help kids name, understand, and embrace every emotion — with magical Glowwood characters.",
+    url: siteUrl,
     siteName: "Lumie & Friends",
     type: "website",
+    images: [
+      {
+        url: "/images/lumie-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Lumie & Friends — Where Feelings Glow",
+      },
+    ],
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lumie & Friends — Where Feelings Glow",
+    description:
+      "Printable activity bundles to help kids name, understand, and embrace every emotion.",
+    images: ["/images/lumie-hero.jpg"],
+    creator: "@heylumie",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  alternates: {
+    canonical: siteUrl,
   },
 };
 

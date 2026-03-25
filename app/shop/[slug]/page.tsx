@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { products, getProductBySlug } from "@/lib/products";
-import { CheckCircle, ArrowLeft } from "lucide-react";
-import BuyButton from "@/components/BuyButton";
+import type { Metadata } from "next";
+import { products, getProductBySlug, formatPrice } from "@/lib/products";
+import { CheckCircle, ArrowLeft, Download, ShieldCheck, Printer, Heart } from "lucide-react";
+import ProductCard from "@/components/ProductCard";
 
 const slugToStyle: Record<
   string,
@@ -35,8 +36,33 @@ const slugToStyle: Record<
   },
 };
 
+const trustSignals = [
+  { icon: Download, label: "Instant PDF Download" },
+  { icon: Printer, label: "Print at Home" },
+  { icon: ShieldCheck, label: "Ages 2–8" },
+  { icon: Heart, label: "Neurodivergent-Friendly" },
+];
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) return {};
+  return {
+    title: product.name,
+    description: `${product.description} Instant PDF download. Ages 2–8. Neurodivergent-friendly.`,
+    openGraph: {
+      title: `${product.name} | Lumie & Friends`,
+      description: product.description,
+    },
+  };
 }
 
 export default async function ProductPage({
@@ -54,6 +80,9 @@ export default async function ProductPage({
     accent: "#f5c842",
     emoji: "✨",
   };
+
+  const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const gumroadUrl = `https://heylumie.gumroad.com/l/${product.slug}`;
 
   return (
     <div style={{ backgroundColor: "#0d1117", minHeight: "100vh" }}>
@@ -106,6 +135,21 @@ export default async function ProductPage({
                 {product.badge}
               </span>
             )}
+
+            {/* Instant download badge */}
+            <span
+              className="absolute bottom-4 left-4 text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5"
+              style={{
+                backgroundColor: "rgba(0,0,0,0.6)",
+                color: style.accent,
+                border: `1px solid ${style.accent}40`,
+                fontFamily: "var(--font-inter)",
+                backdropFilter: "blur(8px)",
+              }}
+            >
+              <Download size={12} />
+              Instant Download
+            </span>
           </div>
 
           {/* Right: product info */}
@@ -138,6 +182,25 @@ export default async function ProductPage({
               {product.description}
             </p>
 
+            {/* Trust signals */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {trustSignals.map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full"
+                  style={{
+                    backgroundColor: `${style.accent}10`,
+                    color: style.accent,
+                    border: `1px solid ${style.accent}30`,
+                    fontFamily: "var(--font-inter)",
+                  }}
+                >
+                  <Icon size={12} />
+                  {label}
+                </span>
+              ))}
+            </div>
+
             {/* Price */}
             <div
               className="text-4xl font-bold mb-8"
@@ -147,7 +210,7 @@ export default async function ProductPage({
                 color: style.accent,
               }}
             >
-              ${(product.price / 100).toFixed(2)}
+              {formatPrice(product.price)}
             </div>
 
             {/* What's included */}
@@ -188,10 +251,56 @@ export default async function ProductPage({
               </ul>
             </div>
 
-            {/* Buy button (client component) */}
-            <BuyButton slug={product.slug} price={product.price} />
+            {/* Buy button — Gumroad */}
+            <a
+              href={gumroadUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full flex items-center justify-center gap-3 py-4 rounded-2xl text-base font-medium transition-all duration-200"
+              style={{
+                backgroundColor: style.accent,
+                color: "#0d1117",
+                fontFamily: "var(--font-nunito)",
+                fontWeight: 800,
+                boxShadow: `0 0 30px ${style.accent}40`,
+                textDecoration: "none",
+              }}
+            >
+              <Download size={20} />
+              Buy Now — {formatPrice(product.price)}
+            </a>
+
+            <p
+              className="text-xs text-center mt-3"
+              style={{ color: "rgba(240,240,240,0.3)", fontFamily: "var(--font-inter)" }}
+            >
+              Secure checkout via Gumroad · Instant PDF delivery
+            </p>
           </div>
         </div>
+
+        {/* You might also like */}
+        {related.length > 0 && (
+          <section className="mt-24">
+            <div className="text-center mb-10">
+              <h2
+                className="text-3xl"
+                style={{
+                  fontFamily: "var(--font-nunito)",
+                  fontWeight: 800,
+                  color: "#f0f0f0",
+                }}
+              >
+                You might also like
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {related.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

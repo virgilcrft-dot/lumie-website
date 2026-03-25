@@ -1,4 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Our Story",
+  description:
+    "Lumie & Friends was born from a belief that every child deserves the tools to understand their feelings — wrapped in a little bit of magic.",
+  openGraph: {
+    title: "Our Story | Lumie & Friends",
+    description:
+      "Meet the creators of the Glowwood and learn about our mission to help children navigate emotions.",
+  },
+};
 
 const pillars = [
   {
