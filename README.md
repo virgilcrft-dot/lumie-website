@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lumie & Friends — heylumie.org
 
-## Getting Started
+Where feelings glow. A premium children's brand selling printable emotional intelligence activity bundles, featuring Lumie, Nixie, and Bramble from the magical Glowwood.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 16** (App Router, Turbopack)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **shadcn/ui**
+- **Stripe** — checkout sessions for product purchases
+- **Resend** — transactional email (email signup + contact form)
+- **lucide-react** — icons
+
+## Setup
+
+### 1. Clone & install
+
+```bash
+npm install
+```
+
+### 2. Environment variables
+
+Copy `.env.example` to `.env.local` and fill in your keys:
+
+```bash
+cp .env.example .env.local
+```
+
+```env
+STRIPE_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+RESEND_API_KEY=re_...
+NEXT_PUBLIC_SITE_URL=https://heylumie.org
+```
+
+**If keys are missing:**
+- Stripe: the Buy button will show an error message
+- Resend: emails are logged to the console instead
+
+### 3. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  page.tsx              — Home page
+  shop/
+    page.tsx            — Shop listing with category filters
+    [slug]/page.tsx     — Product detail + Stripe checkout
+  characters/page.tsx   — Character profiles (Lumie, Nixie, Bramble)
+  about/page.tsx        — Brand story and mission
+  contact/page.tsx      — Contact form
+  success/page.tsx      — Post-purchase success page
+  api/
+    checkout/route.ts   — Creates Stripe Checkout Session
+    email-signup/route.ts — Email list signup via Resend
+    contact/route.ts    — Contact form handler via Resend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+components/
+  Navbar.tsx            — Sticky nav with mobile menu
+  Footer.tsx            — Footer with social links
+  CharacterCard.tsx     — Character display card
+  ProductCard.tsx       — Product grid card
+  BuyButton.tsx         — Client-side Stripe checkout button
+  EmailSignup.tsx       — Email signup form
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+lib/
+  products.ts           — Product catalog + helpers
+  characters.ts         — Character data + helpers
+```
 
-## Deploy on Vercel
+## Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Route | Description |
+|-------|-------------|
+| `/` | Home — hero, characters, email signup, featured products |
+| `/shop` | Product grid with category filters |
+| `/shop/[slug]` | Product detail + buy button |
+| `/characters` | Full character profiles with expandable sections |
+| `/about` | Brand story, mission, values |
+| `/contact` | Contact form |
+| `/success` | Post-purchase success page |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy to Vercel
+
+Push to GitHub and import the repo in Vercel. Add the environment variables in the Vercel dashboard. The `vercel.json` config handles the rest.
+
+## Design System
+
+- **Primary bg:** `#0d1117` (deep forest night)
+- **Gold:** `#f5c842`
+- **Teal:** `#4ecdc4`
+- **Purple:** `#b48ee8`
+- **Opal:** `#d4b8e0`
+- **Fonts:** Nunito (headings, 700/800) + Inter (body, 400/500)
